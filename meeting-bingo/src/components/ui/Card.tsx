@@ -7,9 +7,9 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  default: 'bg-white border border-gray-200 hover:border-blue-300 hover:shadow-md cursor-pointer',
-  selected: 'bg-blue-50 border-2 border-blue-500 shadow-md',
-  disabled: 'bg-gray-50 border border-gray-100 opacity-60 cursor-not-allowed',
+  default: 'bg-white border border-gray-200 hover:border-blue-300 hover:shadow-md cursor-pointer dark:bg-gray-800 dark:border-gray-700 dark:hover:border-blue-500',
+  selected: 'bg-blue-50 border-2 border-blue-500 shadow-md dark:bg-blue-900/40 dark:border-blue-400',
+  disabled: 'bg-gray-50 border border-gray-100 opacity-60 cursor-not-allowed dark:bg-gray-800 dark:border-gray-700',
 };
 
 export function Card({ variant = 'default', className = '', ...props }: CardProps) {
