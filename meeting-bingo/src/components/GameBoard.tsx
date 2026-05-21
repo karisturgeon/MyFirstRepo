@@ -171,7 +171,7 @@ export function GameBoard({ game, gameApi, onWin }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
       {/* Confetti canvas */}
       <canvas
         ref={confettiCanvasRef}
@@ -182,15 +182,15 @@ export function GameBoard({ game, gameApi, onWin }: Props) {
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
 
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+      <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between">
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="text-lg font-bold text-gray-900 outline-none"
+          className="text-lg font-bold text-gray-900 dark:text-white outline-none"
         >
           🎯 Meeting Bingo
         </h1>
-        <div className="flex items-center gap-3 text-sm text-gray-600">
+        <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 pr-9">
           {speech.isListening && (
             <span className="flex items-center gap-1 text-red-600">
               <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse-slow motion-reduce:animate-none" />
@@ -222,21 +222,21 @@ export function GameBoard({ game, gameApi, onWin }: Props) {
 
         {/* Mic callout */}
         {showMicCallout && (
-          <div className="w-full bg-blue-50 border border-blue-200 rounded-lg px-4 py-2 text-xs text-blue-700">
+          <div className="w-full bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-700 rounded-lg px-4 py-2 text-xs text-blue-700 dark:text-blue-300">
             Point your mic toward your speakers for best results
           </div>
         )}
 
         {/* Speech unavailable message */}
         {!speech.isSupported && (
-          <div className="w-full bg-amber-50 border border-amber-200 rounded-lg px-4 py-2 text-xs text-amber-700">
+          <div className="w-full bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 rounded-lg px-4 py-2 text-xs text-amber-700 dark:text-amber-300">
             Speech unavailable in this browser — tap squares manually.
           </div>
         )}
 
         {/* Permission denied */}
         {speech.error === 'not-allowed' && (
-          <div className="w-full bg-red-50 border border-red-200 rounded-lg px-4 py-2 text-xs text-red-700 space-y-1">
+          <div className="w-full bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 rounded-lg px-4 py-2 text-xs text-red-700 dark:text-red-300 space-y-1">
             <p className="font-medium">Microphone access denied</p>
             <p>You can still play by tapping squares manually.</p>
           </div>
@@ -244,7 +244,7 @@ export function GameBoard({ game, gameApi, onWin }: Props) {
 
         {/* Max retries / iOS manual restart */}
         {(speech.error === 'max-retries' || (speech.isIOS && !speech.isListening && game.isListening)) && (
-          <div className="w-full bg-amber-50 border border-amber-200 rounded-lg px-4 py-2 text-xs text-amber-700 flex items-center justify-between">
+          <div className="w-full bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 rounded-lg px-4 py-2 text-xs text-amber-700 dark:text-amber-300 flex items-center justify-between">
             <span>Listening stopped</span>
             <button
               onClick={confirmStartListening}
@@ -307,9 +307,9 @@ export function GameBoard({ game, gameApi, onWin }: Props) {
       {/* Mic permission interstitial modal */}
       {showMicInterstitial && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4">
-          <div className="bg-white rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-xl">
-            <h2 className="text-lg font-semibold text-gray-900">Before we listen</h2>
-            <p className="text-sm text-gray-600">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-xl">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Before we listen</h2>
+            <p className="text-sm text-gray-600 dark:text-gray-300">
               🔒 Audio is processed locally on your device and <strong>never recorded or sent to any server</strong>.
               We only detect buzzword matches — no transcript is stored.
             </p>
@@ -328,9 +328,9 @@ export function GameBoard({ game, gameApi, onWin }: Props) {
       {/* New card confirmation */}
       {showNewCardConfirm && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4">
-          <div className="bg-white rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-xl">
-            <h2 className="text-lg font-semibold text-gray-900">Start a new card?</h2>
-            <p className="text-sm text-gray-600">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-xl">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Start a new card?</h2>
+            <p className="text-sm text-gray-600 dark:text-gray-300">
               You have {game.filledCount - 1} square{game.filledCount - 1 !== 1 ? 's' : ''} filled.
               Starting a new card will reset your progress.
             </p>

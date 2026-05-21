@@ -28,24 +28,24 @@ export function CategorySelect({ onSelect, onBack }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col items-center justify-center px-4 py-12">
       <div className="max-w-2xl w-full space-y-8">
         <div className="text-center">
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="text-3xl font-bold text-gray-900 outline-none"
+            className="text-3xl font-bold text-gray-900 dark:text-white outline-none"
           >
             Choose Your Buzzword Pack
           </h1>
-          <p className="text-gray-500 mt-2 text-sm">Pick the one that matches your meeting</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-2 text-sm">Pick the one that matches your meeting</p>
         </div>
 
         {loading ? (
           <div className="flex justify-center py-12">
             <div className="text-center space-y-3">
               <div className="text-4xl animate-spin">⚙️</div>
-              <p className="text-gray-500 text-sm">Generating your card...</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">Generating your card...</p>
             </div>
           </div>
         ) : (
@@ -68,18 +68,18 @@ export function CategorySelect({ onSelect, onBack }: Props) {
                 className="space-y-3 select-none"
               >
                 <div className="text-4xl">{cat.icon}</div>
-                <h2 className="font-semibold text-gray-900">{cat.name}</h2>
-                <p className="text-xs text-gray-500">{cat.description}</p>
+                <h2 className="font-semibold text-gray-900 dark:text-gray-100">{cat.name}</h2>
+                <p className="text-xs text-gray-500 dark:text-gray-400">{cat.description}</p>
                 <div className="flex flex-wrap gap-1">
                   {cat.words.slice(0, 4).map(w => (
-                    <span key={w} className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
+                    <span key={w} className="text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-0.5 rounded-full">
                       {w}
                     </span>
                   ))}
-                  <span className="text-xs text-gray-400">+{cat.words.length - 4} more</span>
+                  <span className="text-xs text-gray-400 dark:text-gray-500">+{cat.words.length - 4} more</span>
                 </div>
                 {selected === cat.id && (
-                  <div className="flex items-center gap-1 text-blue-600 text-sm font-medium">
+                  <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400 text-sm font-medium">
                     <span>✓</span> Selected
                   </div>
                 )}

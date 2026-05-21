@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { CategoryId, Toast } from './types';
 import { useGame } from './hooks/useGame';
+import { useDarkMode } from './hooks/useDarkMode';
 import { LandingPage } from './components/LandingPage';
 import { CategorySelect } from './components/CategorySelect';
 import { GameBoard } from './components/GameBoard';
@@ -18,6 +19,7 @@ export default function App() {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const gameApi = useGame();
   const { game } = gameApi;
+  const { isDark, toggle: toggleDark } = useDarkMode();
 
   const addToast = (message: string, type: Toast['type'] = 'success') => {
     const id = String(++toastIdCounter);
@@ -55,8 +57,17 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen dark:bg-gray-900">
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+
+      {/* Dark mode toggle — fixed, visible on all screens */}
+      <button
+        onClick={toggleDark}
+        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        className="fixed top-3 right-3 z-50 w-8 h-8 flex items-center justify-center rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur border border-gray-200 dark:border-gray-600 shadow-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-sm"
+      >
+        {isDark ? '☀️' : '🌙'}
+      </button>
 
       {screen === 'landing' && (
         <LandingPage onStart={handleStart} />

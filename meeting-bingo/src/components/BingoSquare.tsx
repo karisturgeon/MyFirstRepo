@@ -70,10 +70,10 @@ export function BingoSquare({ square, isWinningSquare, isGameWon, onClick }: Pro
         isWinningSquare
           ? 'bg-green-500 border-green-600 text-white'
           : isFreeSpace
-          ? 'bg-amber-100 border-amber-300 text-amber-700 cursor-default'
+          ? 'bg-amber-100 border-amber-300 text-amber-700 cursor-default dark:bg-amber-900/40 dark:border-amber-700 dark:text-amber-300'
           : isFilled
           ? 'bg-blue-500 border-blue-600 text-white'
-          : 'bg-white border-gray-200 text-gray-700 hover:border-blue-300 hover:bg-blue-50 cursor-pointer',
+          : 'bg-white border-gray-200 text-gray-700 hover:border-blue-300 hover:bg-blue-50 cursor-pointer dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 dark:hover:border-blue-500 dark:hover:bg-blue-900/20',
         // Auto-fill animation (respects prefers-reduced-motion via CSS)
         justFilled ? 'auto-fill-animation' : '',
         isGameWon && !isWinningSquare ? 'opacity-70' : '',
