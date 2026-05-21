@@ -1,5 +1,6 @@
 import type { Category } from '../types';
 
+/** Full list of available buzzword categories. Each entry must have at least 24 words for card generation. */
 export const CATEGORIES: Category[] = [
   {
     id: 'agile',

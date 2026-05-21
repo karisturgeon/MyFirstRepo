@@ -57,7 +57,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen dark:bg-gray-900">
+    <div className="min-h-screen bg-white dark:bg-gray-900">
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
 
       {/* Dark mode toggle — fixed, visible on all screens */}

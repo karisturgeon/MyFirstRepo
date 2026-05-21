@@ -34,9 +34,9 @@ export function BingoCard({ card, winningLine, isGameWon, nearBingoSquares = [],
 
   if (card.squares.length !== 5 || card.squares.some(r => r.length !== 5)) {
     return (
-      <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
-        <p className="text-red-700 font-medium">Card generation error</p>
-        <p className="text-red-500 text-sm mt-1">The card grid is incomplete.</p>
+      <div className="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 rounded-xl p-6 text-center">
+        <p className="text-red-700 dark:text-red-300 font-medium">Card generation error</p>
+        <p className="text-red-500 dark:text-red-400 text-sm mt-1">The card grid is incomplete.</p>
       </div>
     );
   }

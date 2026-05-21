@@ -266,8 +266,8 @@ export function GameBoard({ game, gameApi, onWin }: Props) {
               onSquareClick={handleSquareClick}
             />
           ) : (
-            <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
-              <p className="text-red-700 font-medium">Card generation failed</p>
+            <div className="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 rounded-xl p-6 text-center">
+              <p className="text-red-700 dark:text-red-300 font-medium">Card generation failed</p>
               <Button variant="secondary" onClick={() => gameApi.newCard()} className="mt-3 text-sm">
                 Regenerate Card
               </Button>
