@@ -42,6 +42,7 @@ export function detectWords(
 
 /** Canonical lowercase buzzword → list of spoken variants/abbreviations to also match. */
 export const WORD_ALIASES: Record<string, string[]> = {
+  // Tech / Agile
   'ci/cd': ['ci cd', 'cicd', 'continuous integration continuous delivery'],
   'mvp': ['minimum viable product'],
   'roi': ['return on investment'],
@@ -49,6 +50,16 @@ export const WORD_ALIASES: Record<string, string[]> = {
   'devops': ['dev ops', 'dev-ops'],
   'a/b test': ['a b test', 'ab test', 'split test'],
   'sla': ['service level agreement'],
+  // Physics
+  'general relativity': ['GR', 'general rel'],
+  'signal-to-noise': ['signal to noise', 'SNR', 'signal noise ratio'],
+  'chi-squared': ['chi squared', 'chi square'],
+  'feynman diagram': ['feynman diagrams'],
+  'higgs boson': ['the higgs', 'higgs field'],
+  'uncertainty principle': ['heisenberg uncertainty', 'heisenberg principle'],
+  'wave function': ['wavefunction'],
+  'gravitational waves': ['gravitational wave', 'gravity waves'],
+  'schrödinger': ['schrodinger', 'schrödinger equation', 'schrodinger equation'],
 };
 
 /**

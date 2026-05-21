@@ -1,7 +1,7 @@
 // =============================================
 // CATEGORY & WORDS
 // =============================================
-export type CategoryId = 'agile' | 'corporate' | 'tech';
+export type CategoryId = 'agile' | 'corporate' | 'tech' | 'physics';
 
 export interface Category {
   id: CategoryId;

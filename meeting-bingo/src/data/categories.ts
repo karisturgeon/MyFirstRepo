@@ -55,4 +55,23 @@ export const CATEGORIES: Category[] = [
       'branch', 'release', 'rollback', 'feature flag', 'A/B test',
     ],
   },
+  {
+    id: 'physics',
+    name: 'Physics Talks',
+    description: 'Quantum, relativity, and experimental errors',
+    icon: '⚛️',
+    words: [
+      'wave function', 'superposition', 'entanglement', 'uncertainty principle',
+      'quantum tunneling', 'dark matter', 'dark energy', 'Higgs boson',
+      'spacetime', 'general relativity', 'entropy', 'eigenvalue',
+      'Hamiltonian', 'Lagrangian', 'Fourier transform', 'perturbation theory',
+      'renormalization', 'phase transition', 'symmetry breaking', 'string theory',
+      'gravitational waves', 'black hole', 'Schrödinger', 'Feynman diagram',
+      'Monte Carlo', 'signal-to-noise', 'chi-squared', 'error bars',
+      'standard model', 'coupling constant', 'gauge theory', 'fermion',
+      'quark', 'neutrino', 'condensate', 'topological', 'conservation law',
+      'angular momentum', 'resonance', 'interference', 'diffraction',
+      'approximation', 'normalization', 'thermodynamic equilibrium', 'boson',
+    ],
+  },
 ];
