@@ -85,6 +85,7 @@ export default function App() {
           game={game}
           gameApi={gameApi}
           onWin={handleWin}
+          onHome={handleBackToHome}
         />
       )}
 

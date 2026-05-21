@@ -14,13 +14,14 @@ interface Props {
   game: GameState;
   gameApi: UseGameReturn;
   onWin: () => void;
+  onHome: () => void;
 }
 
 let toastIdCounter = 0;
 let firstAutoFillShown = false;
 
-export function GameBoard({ game, gameApi, onWin }: Props) {
-  const headingRef = useRef<HTMLHeadingElement>(null);
+export function GameBoard({ game, gameApi, onWin, onHome }: Props) {
+  const headingRef = useRef<HTMLButtonElement>(null);
   const confettiRef = useRef<confetti.CreateTypes | null>(null);
   const confettiCanvasRef = useRef<HTMLCanvasElement>(null);
   const cardContainerRef = useRef<HTMLDivElement>(null);
@@ -183,13 +184,14 @@ export function GameBoard({ game, gameApi, onWin }: Props) {
 
       {/* Header */}
       <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between">
-        <h1
+        <button
           ref={headingRef}
-          tabIndex={-1}
-          className="text-lg font-bold text-gray-900 dark:text-white outline-none"
+          onClick={onHome}
+          className="text-lg font-bold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+          aria-label="Meeting Bingo — go to home screen"
         >
           🎯 Meeting Bingo
-        </h1>
+        </button>
         <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 pr-9">
           {speech.isListening && (
             <span className="flex items-center gap-1 text-red-600">
